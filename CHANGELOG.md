@@ -6,7 +6,7 @@ All notable changes to JealousVault are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The compatibility contract is in [STABILITY.md](STABILITY.md).
 
-## [Unreleased]
+## [0.1.3] - 2026-12-06
 
 ### Changed
 
@@ -17,8 +17,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `config schema_version` and `jealous-vault config migrate`: the config format is now versioned. `config migrate` upgrades an older config file one schema version at a time (comments and formatting preserved, validated before writing, `--dry-run` supported), so binary upgrades no longer require hand-editing `config.toml` from the changelog. Old configs without the key keep loading as version 1; `jealous-vault init` stamps it into new configs.
 
 - `build/install.sh`: a generic installer for any Linux distribution. It downloads the release binary for the machine architecture from GitHub, verifies the SHA256 checksum and the SSH release signature and installs to `/usr/local/bin` (or `--prefix`); nothing is installed unless both checks pass. One command replaces the eight manual commands from docs/install.md on non-deb systems.
-
-### Added
 
 - `build/e2e-test.sh` and a new `integration` CI job: the golden path (init, doctor, backup, snapshots, restore with content compare, check, files drill) now runs against pinned real restic binaries (0.19.1 and 0.20.0, checksum-verified) on every push and pull request, instead of only the fake restic used by unit tests.
 

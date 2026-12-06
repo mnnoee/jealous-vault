@@ -22,7 +22,7 @@
 ## Быстрый старт
 
 ```sh
-VERSION=0.1.2
+VERSION=0.1.3
 BASE="https://jealousmoon.com/projects/vault/releases/download/$VERSION"
 
 curl -fLO "$BASE/jealous-vault-linux-amd64"

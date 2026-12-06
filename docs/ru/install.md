@@ -18,10 +18,10 @@
 | `SHA256SUMS`                        | контрольные суммы                  |
 | `SHA256SUMS.sig`                    | отсоединённая подпись `SHA256SUMS` |
 
-Подпись проверяется ключом из `build/allowed_signers` в репозитории. Пример для тега `0.1.2`:
+Подпись проверяется ключом из `build/allowed_signers` в репозитории. Пример для тега `0.1.3`:
 
 ```sh
-VERSION=0.1.2
+VERSION=0.1.3
 BASE="https://jealousmoon.com/projects/vault/releases/download/$VERSION"
 
 mkdir jv-release && cd jv-release
@@ -55,15 +55,15 @@ Good "jealous-vault-release" signature for release with ED25519 key ...
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mnnoee/jealous-vault/master/build/install.sh -o install.sh
-sh install.sh 0.1.2
+sh install.sh 0.1.3
 ```
 
 Скрипт стоит прочитать перед запуском; он откажется ставить бинарник, если проверка суммы или подписи не прошла. Для зеркала или лаборатории переопределяются `BASE` и `SIGNERS`:
 
 ```sh
-BASE=https://mirror.example.com/vault/releases/download/0.1.2 \
+BASE=https://mirror.example.com/vault/releases/download/0.1.3 \
 SIGNERS=https://mirror.example.com/vault/allowed_signers \
-sh install.sh --prefix /usr/local/bin 0.1.2
+sh install.sh --prefix /usr/local/bin 0.1.3
 ```
 
 restic не ставится автоматически ни на одном дистрибутиве; ставьте его системным пакетным менеджером (`apt-get install restic`, `dnf install restic`, `pacman -S restic`, `apk add restic`). Ручной эквивалент скрипта:
@@ -87,7 +87,7 @@ Forgejo release workflow собирает `jealous-vault_<version>_amd64.deb` и
 
 ```sh
 sudo apt-get install restic
-sudo dpkg -i jealous-vault_0.1.2_amd64.deb
+sudo dpkg -i jealous-vault_0.1.3_amd64.deb
 sudo apt-get install -f
 
 sudo jealous-vault init \

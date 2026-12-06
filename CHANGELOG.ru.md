@@ -6,7 +6,7 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), проект следует [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Контракт совместимости - в [STABILITY.ru.md](STABILITY.ru.md).
 
-## [Unreleased]
+## [0.1.3] - 2026-12-06
 
 ### Changed
 
@@ -17,8 +17,6 @@
 - `config schema_version` и `jealous-vault config migrate`: формат конфига теперь версионирован. `config migrate` поднимает старый конфиг по одной версии за раз (с сохранением комментариев и форматирования, с валидацией перед записью, есть `--dry-run`), так что обновление бинарника больше не требует править `config.toml` руками по changelog. Старые конфиги без ключа продолжают загружаться как версия 1; `jealous-vault init` записывает ключ в новые конфиги.
 
 - `build/install.sh`: универсальный установщик для любого Linux-дистрибутива. Скачивает релизный бинарник под архитектуру машины с GitHub, проверяет SHA256-сумму и SSH-подпись релиза, ставит в `/usr/local/bin` (или `--prefix`); при неудаче любой проверки ничего не устанавливается. Одна команда вместо восьми ручных команд из docs/install.md на не-deb системах.
-
-### Added
 
 - `build/e2e-test.sh` и новый job `integration` в CI: золотой путь (init, doctor, backup, snapshots, restore со сравнением содержимого, check, files drill) теперь на каждом push и pull request гоняется против закреплённых настоящих бинарников restic (0.19.1 и 0.20.0, с проверкой контрольных сумм), а не только против fake-restic из юнит-тестов.
 

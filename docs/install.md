@@ -18,10 +18,10 @@ A release contains:
 | `SHA256SUMS`                        | checksums                     |
 | `SHA256SUMS.sig`                    | detached signature            |
 
-The signature is verified with `build/allowed_signers` from the repository. For tag `0.1.2`:
+The signature is verified with `build/allowed_signers` from the repository. For tag `0.1.3`:
 
 ```sh
-VERSION=0.1.2
+VERSION=0.1.3
 BASE="https://jealousmoon.com/projects/vault/releases/download/$VERSION"
 
 mkdir jv-release && cd jv-release
@@ -55,15 +55,15 @@ Good "jealous-vault-release" signature for release with ED25519 key ...
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mnnoee/jealous-vault/master/build/install.sh -o install.sh
-sh install.sh 0.1.2
+sh install.sh 0.1.3
 ```
 
 Inspect the script before running it; it refuses to install anything if the checksum or the signature check fails. For a mirror or a lab, override `BASE` and `SIGNERS`:
 
 ```sh
-BASE=https://mirror.example.com/vault/releases/download/0.1.2 \
+BASE=https://mirror.example.com/vault/releases/download/0.1.3 \
 SIGNERS=https://mirror.example.com/vault/allowed_signers \
-sh install.sh --prefix /usr/local/bin 0.1.2
+sh install.sh --prefix /usr/local/bin 0.1.3
 ```
 
 restic is not installed automatically on any distribution; install it with the system package manager (`apt-get install restic`, `dnf install restic`, `pacman -S restic`, `apk add restic`). The manual equivalent of the script:
@@ -87,7 +87,7 @@ The Forgejo release workflow builds `jealous-vault_<version>_amd64.deb` and `jea
 
 ```sh
 sudo apt-get install restic
-sudo dpkg -i jealous-vault_0.1.2_amd64.deb
+sudo dpkg -i jealous-vault_0.1.3_amd64.deb
 sudo apt-get install -f
 
 sudo jealous-vault init \
