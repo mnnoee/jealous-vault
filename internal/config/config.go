@@ -32,32 +32,40 @@ const (
 	DefaultAuditFile = "/var/log/jealous-vault/audit.jsonl"
 	// DefaultResticBinary is resolved through PATH.
 	DefaultResticBinary = "restic"
+
+	// CurrentSchemaVersion is the configuration schema version this binary
+	// writes and understands. Configs without a schema_version key predate
+	// schema versioning and count as version 1.
+	CurrentSchemaVersion = 1
 )
 
 // Config is the on-disk configuration. Durations stay strings here so that the
 // TOML file reads naturally, and are parsed into time.Duration fields.
 type Config struct {
-	Host         string    `toml:"host"`
-	Job          string    `toml:"job"`
-	StateFile    string    `toml:"state_file"`
-	HistoryFile  string    `toml:"history_file"`
-	LockFile     string    `toml:"lock_file"`
-	AlertsFile   string    `toml:"alerts_file"`
-	AuditFile    string    `toml:"audit_file"`
-	ResticBinary string    `toml:"restic_binary"`
-	Repository   Repo      `toml:"repository"`
-	Backup       Backup    `toml:"backup"`
-	Retention    Retention `toml:"retention"`
-	Schedule     Schedule  `toml:"schedule"`
-	Freshness    Freshness `toml:"freshness"`
-	Verify       Verify    `toml:"verify"`
-	Drill        Drill     `toml:"drill"`
-	Proxmox      Proxmox   `toml:"proxmox"`
-	Copy         Copy      `toml:"copy"`
-	Check        Check     `toml:"check"`
-	Restore      Restore   `toml:"restore"`
-	Notify       Notify    `toml:"notify"`
-	Logging      Logging   `toml:"logging"`
+	// SchemaVersion versions the configuration format. Zero means the key
+	// was absent, which Parse maps to version 1 for backwards compatibility.
+	SchemaVersion int       `toml:"schema_version"`
+	Host          string    `toml:"host"`
+	Job           string    `toml:"job"`
+	StateFile     string    `toml:"state_file"`
+	HistoryFile   string    `toml:"history_file"`
+	LockFile      string    `toml:"lock_file"`
+	AlertsFile    string    `toml:"alerts_file"`
+	AuditFile     string    `toml:"audit_file"`
+	ResticBinary  string    `toml:"restic_binary"`
+	Repository    Repo      `toml:"repository"`
+	Backup        Backup    `toml:"backup"`
+	Retention     Retention `toml:"retention"`
+	Schedule      Schedule  `toml:"schedule"`
+	Freshness     Freshness `toml:"freshness"`
+	Verify        Verify    `toml:"verify"`
+	Drill         Drill     `toml:"drill"`
+	Proxmox       Proxmox   `toml:"proxmox"`
+	Copy          Copy      `toml:"copy"`
+	Check         Check     `toml:"check"`
+	Restore       Restore   `toml:"restore"`
+	Notify        Notify    `toml:"notify"`
+	Logging       Logging   `toml:"logging"`
 
 	Path string `toml:"-"`
 
@@ -291,11 +299,12 @@ type Email struct {
 func Default() *Config {
 	host, _ := os.Hostname()
 	return &Config{
-		Host:         host,
-		Job:          "default",
-		StateFile:    DefaultStateFile,
-		ResticBinary: DefaultResticBinary,
-		AuditFile:    DefaultAuditFile,
+		SchemaVersion: CurrentSchemaVersion,
+		Host:          host,
+		Job:           "default",
+		StateFile:     DefaultStateFile,
+		ResticBinary:  DefaultResticBinary,
+		AuditFile:     DefaultAuditFile,
 		Repository: Repo{
 			CacheDir: DefaultCacheDir,
 		},
@@ -386,6 +395,21 @@ func Parse(path string, data []byte) (*Config, error) {
 		}
 		sort.Strings(keys)
 		return nil, fmt.Errorf("unknown keys in %s: %s", path, strings.Join(keys, ", "))
+	}
+	if cfg.SchemaVersion == 0 {
+		// Configs written before schema versioning have no schema_version
+		// key; treat them as version 1.
+		cfg.SchemaVersion = CurrentSchemaVersion
+	}
+	if cfg.SchemaVersion > CurrentSchemaVersion {
+		return nil, fmt.Errorf(
+			"config schema_version %d is newer than this binary supports (%d): upgrade jealous-vault",
+			cfg.SchemaVersion, CurrentSchemaVersion)
+	}
+	if cfg.SchemaVersion < CurrentSchemaVersion {
+		return nil, fmt.Errorf(
+			"config schema_version %d is outdated, this binary supports %d: run \"jealous-vault config migrate --config %s\"",
+			cfg.SchemaVersion, CurrentSchemaVersion, path)
 	}
 
 	cfg.Path = path

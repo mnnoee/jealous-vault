@@ -95,6 +95,7 @@ Usage:
 Commands:
   init          write a config, generate the password and init the repository
   repo          init, unlock, stats, diff, delete, copy, passwd, key
+  config        migrate the config to the current schema version
   install       install the binary, systemd services and timers
   uninstall     stop the timers and remove the unit files
   backup        run a backup now
@@ -311,6 +312,36 @@ func cmdRepo(ctx context.Context, args []string) error {
 	default:
 		return fmt.Errorf("unknown repo command %q", args[0])
 	}
+}
+
+func cmdConfigMigrate(_ context.Context, args []string) error {
+	fs := newFlagSet("config migrate")
+	configPath := stringFlag(fs, "config", config.DefaultPath, "configuration file to migrate")
+	dryRun := fs.Bool("dry-run", false, "show what would change without writing the file")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() > 0 {
+		return fmt.Errorf("unexpected arguments: %s", strings.Join(fs.Args(), " "))
+	}
+	changes, err := config.Migrate(*configPath, *dryRun)
+	if err != nil {
+		return err
+	}
+	if len(changes) == 0 {
+		fmt.Printf("config is already at schema version %d, nothing to do\n", config.CurrentSchemaVersion)
+		return nil
+	}
+	for _, change := range changes {
+		fmt.Println(change)
+	}
+	if *dryRun {
+		fmt.Printf("dry run: no changes written, run without --dry-run to migrate to schema version %d\n",
+			config.CurrentSchemaVersion)
+		return nil
+	}
+	fmt.Printf("config migrated to schema version %d\n", config.CurrentSchemaVersion)
+	return nil
 }
 
 func cmdRepoInit(ctx context.Context, args []string) error {

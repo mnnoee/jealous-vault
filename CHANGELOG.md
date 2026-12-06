@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- `config schema_version` and `jealous-vault config migrate`: the config format is now versioned. `config migrate` upgrades an older config file one schema version at a time (comments and formatting preserved, validated before writing, `--dry-run` supported), so binary upgrades no longer require hand-editing `config.toml` from the changelog. Old configs without the key keep loading as version 1; `jealous-vault init` stamps it into new configs.
+
 - `build/install.sh`: a generic installer for any Linux distribution. It downloads the release binary for the machine architecture from GitHub, verifies the SHA256 checksum and the SSH release signature and installs to `/usr/local/bin` (or `--prefix`); nothing is installed unless both checks pass. One command replaces the eight manual commands from docs/install.md on non-deb systems.
 
 ### Added

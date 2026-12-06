@@ -35,6 +35,7 @@ func newRootCommand(ctx context.Context) *cobra.Command {
 	root.AddCommand(
 		initCommand(ctx),
 		repoCommand(ctx),
+		configCommand(ctx),
 		installCommand(ctx),
 		uninstallCommand(ctx),
 		backupCommand(ctx),
@@ -57,6 +58,20 @@ func newRootCommand(ctx context.Context) *cobra.Command {
 	)
 	root.InitDefaultCompletionCmd()
 	return root
+}
+
+func configCommand(ctx context.Context) *cobra.Command {
+	config := &cobra.Command{
+		Use:   "config",
+		Short: "migrate",
+	}
+
+	migrateCmd := legacyCommand(ctx, "migrate", "migrate the config to the current schema version", cmdConfigMigrate, func(c *cobra.Command) {
+		configFlag(c)
+		c.Flags().Bool("dry-run", false, "show what would change without writing the file")
+	})
+	config.AddCommand(migrateCmd)
+	return config
 }
 
 func legacyCommand(ctx context.Context, use, short string, fn legacyFunc, flags func(*cobra.Command)) *cobra.Command {

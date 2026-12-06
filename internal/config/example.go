@@ -125,6 +125,9 @@ func RenderExample(o InitOptions) string {
 
 host = %s
 job = %s
+# Version of the configuration format. "jealous-vault config migrate"
+# upgrades an older config after a binary upgrade.
+schema_version = %d
 state_file = %s
 history_file = %s
 lock_file = %s
@@ -329,7 +332,7 @@ password_file = ""
 password_env = ""
 security = "starttls"
 timeout = "15s"
-`, quote(host), quote(job), quote(stateFile), quote(filepath.Join(filepath.Dir(stateFile), "history.jsonl")), quote(filepath.Join(filepath.Dir(stateFile), "backup.lock")), quote(filepath.Join(filepath.Dir(stateFile), "alerts.json")), quote(DefaultAuditFile), quote(repoURL), quote(passwordFile), quote(cacheDir), sftpKeyLine, sftpKnownHostsLine, quote(profile), quoteSlice(paths), quoteSlice(excludes), quote(filepath.Join(filepath.Dir(stateFile), "dumps")), o.Proxmox)
+`, quote(host), quote(job), CurrentSchemaVersion, quote(stateFile), quote(filepath.Join(filepath.Dir(stateFile), "history.jsonl")), quote(filepath.Join(filepath.Dir(stateFile), "backup.lock")), quote(filepath.Join(filepath.Dir(stateFile), "alerts.json")), quote(DefaultAuditFile), quote(repoURL), quote(passwordFile), quote(cacheDir), sftpKeyLine, sftpKnownHostsLine, quote(profile), quoteSlice(paths), quoteSlice(excludes), quote(filepath.Join(filepath.Dir(stateFile), "dumps")), o.Proxmox)
 
 	return b.String()
 }

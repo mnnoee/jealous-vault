@@ -76,7 +76,7 @@ func TestRebuildArgsSkipsUnchanged(t *testing.T) {
 func TestRootCommandListsEverything(t *testing.T) {
 	root := newRootCommand(context.Background())
 	expected := []string{
-		"init", "repo", "install", "uninstall", "backup", "vzdump",
+		"init", "repo", "config", "install", "uninstall", "backup", "vzdump",
 		"restore-vm", "snapshots", "mount", "restore", "test-restore",
 		"check", "doctor", "drill", "freshness", "status", "history", "tick",
 		"recovery-kit", "export-restic-env", "version", "completion",

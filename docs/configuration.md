@@ -47,10 +47,21 @@ randomized_delay = "1h"
 | `alerts_file`   | next to state                        | alert deduplication windows      |
 | `audit_file`    | `/var/log/jealous-vault/audit.jsonl` | action journal                   |
 | `restic_binary` | `restic`                             | restic path/name                 |
+| `schema_version` | absent for old configs, `1` on new ones | configuration format version, see below |
 
 For jobs `db`, `usr` or `opt`, the agent places default paths under `/var/lib/jealous-vault/<job>/` so jobs do not collide. You can set them explicitly.
 
 If `host` is empty, the agent uses `os.Hostname()`. The same value is written to snapshots, alerts, test emails and the `Message-ID` domain; set `host` to use a stable label instead.
+
+### Config schema version
+
+The config carries `schema_version`. Configs written before versioning count as version 1 and keep loading. A binary refuses to run with a config whose `schema_version` is newer than it supports, or older than it supports once a format change lands — both errors tell you what to do:
+
+```sh
+jealous-vault config migrate --config /etc/jealous-vault/config.toml
+```
+
+`config migrate` upgrades the file one schema version at a time, keeps comments and formatting, validates the result and only then rewrites the file atomically (mode preserved). Use `--dry-run` to preview the changes without writing. Configs created by `jealous-vault init` carry `schema_version` already.
 
 ## `[repository]`
 
