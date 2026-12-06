@@ -111,8 +111,10 @@ run "$agent" backup --config "$cfg"
 "$agent" status --config "$cfg" 2>/dev/null | grep -q 'last success' || fail "status"
 
 echo "== snapshots"
-snapshots="$("$agent" snapshots --config "$cfg" 2>&1)" || fail "snapshots"
-echo "$snapshots" | grep -q "$data" || fail "snapshot does not list the backup path"
+# The human table truncates the paths column, so assert on JSON where the
+# full path always survives.
+snapshots_json="$("$agent" snapshots --config "$cfg" --json 2>&1)" || fail "snapshots"
+echo "$snapshots_json" | grep -q "\"$data\"" || fail "snapshot does not list the backup path"
 
 echo "== restore"
 run "$agent" restore --config "$cfg" --snapshot latest --target "$restore" --yes
