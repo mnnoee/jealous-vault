@@ -177,10 +177,26 @@ esac
 	}
 }
 
-func TestUntestedResticVersionWarns(t *testing.T) {
+func TestRestic020IsSupported(t *testing.T) {
 	cfg := testConfig(t)
 	cfg.ResticBinary = fakeCommand(t, t.TempDir(), "restic", `case "$1" in
 version) echo "restic 0.20.0 fake";;
+cat) exit 0;;
+*) exit 0;;
+esac
+`)
+	systemctl := fakeCommand(t, t.TempDir(), "systemctl", "exit 0\n")
+
+	report := Run(context.Background(), cfg, Options{Systemctl: systemctl})
+	if !hasResult(report, "restic", LevelOK) {
+		t.Errorf("restic 0.20 was not accepted: %+v", report.Results)
+	}
+}
+
+func TestUntestedResticVersionWarns(t *testing.T) {
+	cfg := testConfig(t)
+	cfg.ResticBinary = fakeCommand(t, t.TempDir(), "restic", `case "$1" in
+version) echo "restic 0.21.0 fake";;
 cat) exit 0;;
 *) exit 0;;
 esac
@@ -193,6 +209,9 @@ esac
 	}
 	if !hasResult(report, "restic", LevelWarn) {
 		t.Errorf("version check did not warn: %+v", report.Results)
+	}
+	if detail := resultDetail(report, "restic"); !strings.Contains(detail, "0.20.x") {
+		t.Errorf("warning does not list supported series: %q", detail)
 	}
 }
 

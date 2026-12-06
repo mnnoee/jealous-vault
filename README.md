@@ -21,7 +21,7 @@
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
   <img alt="Go" src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white">
-  <img alt="restic" src="https://img.shields.io/badge/restic-0.18%20%7C%200.19-4B5563">
+  <img alt="restic" src="https://img.shields.io/badge/restic-0.18%20%7C%200.19%20%7C%200.20-4B5563">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-F59E0B">
 </p>
 

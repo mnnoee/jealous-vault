@@ -72,7 +72,7 @@ func Write(cfg *config.Config, output string, force bool, version string) error 
 	fmt.Fprintf(&b, "restic snapshots\n")
 	fmt.Fprintf(&b, "restic restore latest --target /\n")
 	fmt.Fprintf(&b, "jealous-vault restore --config %s latest\n", cfg.Path)
-	fmt.Fprintf(&b, "\nInstall restic 0.18.x before restoring. Keep this file offline.\n")
+	fmt.Fprintf(&b, "\nInstall restic 0.18.x or newer before restoring. Keep this file offline.\n")
 
 	if envFile != "" {
 		fmt.Fprintf(&b, "\n[repository env file]\n%s\n", envFile)

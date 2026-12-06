@@ -6,6 +6,12 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), проект следует [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Контракт совместимости - в [STABILITY.ru.md](STABILITY.ru.md).
 
+## [Unreleased]
+
+### Changed
+
+- restic 0.20.x - протестированная и поддерживаемая серия; `doctor` больше не предупреждает о ней. Сообщение о поддерживаемых сериях теперь строится из того же списка и не может разойтись с ним.
+
 ## [0.1.2] - 2026-11-22
 
 ### Добавлено

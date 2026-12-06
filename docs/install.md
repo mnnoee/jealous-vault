@@ -56,7 +56,7 @@ sudo install -m 0755 jealous-vault-linux-amd64 /usr/local/bin/jealous-vault
 sudo jealous-vault version
 ```
 
-You need restic 0.18.x or 0.19.x:
+You need restic 0.18.x, 0.19.x or 0.20.x:
 
 ```sh
 restic version

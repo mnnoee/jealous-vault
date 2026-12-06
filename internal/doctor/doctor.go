@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sort"
 	"syscall"
 
 	"github.com/mnnoee/jealous-vault/internal/config"
@@ -51,6 +52,7 @@ type Report struct {
 var supportedResticMinors = map[string]bool{
 	"0.18": true,
 	"0.19": true,
+	"0.20": true,
 }
 
 // Options configures external commands.
@@ -358,11 +360,29 @@ func checkRestic(ctx context.Context, cfg *config.Config, client *restic.Client,
 		return true
 	}
 	if !supportedResticMinors[minor] {
-		add("restic", LevelWarn, fmt.Sprintf("%s, supported series are 0.18.x and 0.19.x", version))
+		add("restic", LevelWarn, fmt.Sprintf("%s, supported series are %s", version, supportedSeries()))
 		return true
 	}
 	add("restic", LevelOK, version)
 	return true
+}
+
+// supportedSeries renders the supported minors as "0.18.x, 0.19.x and 0.20.x"
+// so the message cannot drift away from the map above.
+func supportedSeries() string {
+	minors := make([]string, 0, len(supportedResticMinors))
+	for minor := range supportedResticMinors {
+		minors = append(minors, minor)
+	}
+	sort.Strings(minors)
+	parts := make([]string, len(minors))
+	for i, minor := range minors {
+		parts[i] = minor + ".x"
+	}
+	if len(parts) < 2 {
+		return strings.Join(parts, ", ")
+	}
+	return strings.Join(parts[:len(parts)-1], ", ") + " and " + parts[len(parts)-1]
 }
 
 func resticMinor(version string) (string, bool) {
