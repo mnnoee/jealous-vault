@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `build/install.sh`: a generic installer for any Linux distribution. It downloads the release binary for the machine architecture from GitHub, verifies the SHA256 checksum and the SSH release signature and installs to `/usr/local/bin` (or `--prefix`); nothing is installed unless both checks pass. One command replaces the eight manual commands from docs/install.md on non-deb systems.
 
+### Added
+
+- `build/e2e-test.sh` and a new `integration` CI job: the golden path (init, doctor, backup, snapshots, restore with content compare, check, files drill) now runs against pinned real restic binaries (0.19.1 and 0.20.0, checksum-verified) on every push and pull request, instead of only the fake restic used by unit tests.
+
 ## [0.1.2] - 2026-11-22
 
 ### Added
