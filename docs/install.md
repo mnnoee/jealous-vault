@@ -51,6 +51,23 @@ Good "jealous-vault-release" signature for release with ED25519 key ...
 
 ## Install
 
+`build/install.sh` from the repository does the download-and-verify steps below in one command on any distribution: it picks the binary for the machine architecture, verifies the SHA256 checksum **and** the release signature, and installs to `/usr/local/bin` (or `--prefix`). Assets come from GitHub:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mnnoee/jealous-vault/master/build/install.sh -o install.sh
+sh install.sh 0.1.2
+```
+
+Inspect the script before running it; it refuses to install anything if the checksum or the signature check fails. For a mirror or a lab, override `BASE` and `SIGNERS`:
+
+```sh
+BASE=https://mirror.example.com/vault/releases/download/0.1.2 \
+SIGNERS=https://mirror.example.com/vault/allowed_signers \
+sh install.sh --prefix /usr/local/bin 0.1.2
+```
+
+restic is not installed automatically on any distribution; install it with the system package manager (`apt-get install restic`, `dnf install restic`, `pacman -S restic`, `apk add restic`). The manual equivalent of the script:
+
 ```sh
 sudo install -m 0755 jealous-vault-linux-amd64 /usr/local/bin/jealous-vault
 sudo jealous-vault version

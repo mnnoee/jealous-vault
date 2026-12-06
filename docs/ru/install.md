@@ -51,6 +51,23 @@ Good "jealous-vault-release" signature for release with ED25519 key ...
 
 ## Установка
 
+`build/install.sh` из репозитория делает шаги «скачать и проверить» ниже одной командой на любом дистрибутиве: сам выбирает бинарник под архитектуру машины, проверяет SHA256-сумму **и** подпись релиза, ставит в `/usr/local/bin` (или `--prefix`). Ассеты берутся с GitHub:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mnnoee/jealous-vault/master/build/install.sh -o install.sh
+sh install.sh 0.1.2
+```
+
+Скрипт стоит прочитать перед запуском; он откажется ставить бинарник, если проверка суммы или подписи не прошла. Для зеркала или лаборатории переопределяются `BASE` и `SIGNERS`:
+
+```sh
+BASE=https://mirror.example.com/vault/releases/download/0.1.2 \
+SIGNERS=https://mirror.example.com/vault/allowed_signers \
+sh install.sh --prefix /usr/local/bin 0.1.2
+```
+
+restic не ставится автоматически ни на одном дистрибутиве; ставьте его системным пакетным менеджером (`apt-get install restic`, `dnf install restic`, `pacman -S restic`, `apk add restic`). Ручной эквивалент скрипта:
+
 ```sh
 sudo install -m 0755 jealous-vault-linux-amd64 /usr/local/bin/jealous-vault
 sudo jealous-vault version

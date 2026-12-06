@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - restic 0.20.x is a tested and supported series; `doctor` no longer warns about it. The supported-series message is now derived from the same list, so it cannot drift.
 
+### Added
+
+- `build/install.sh`: a generic installer for any Linux distribution. It downloads the release binary for the machine architecture from GitHub, verifies the SHA256 checksum and the SSH release signature and installs to `/usr/local/bin` (or `--prefix`); nothing is installed unless both checks pass. One command replaces the eight manual commands from docs/install.md on non-deb systems.
+
 ## [0.1.2] - 2026-11-22
 
 ### Added
